@@ -1,0 +1,5 @@
+curl -X POST -u "apikey:%IBM_TTS_APIKEY%" ^
+--header "Content-Type: application/json" ^
+--data "{\"text\":\"Artificial Intelligence began as a formal research field in 1956 at the Dartmouth Workshop, though its roots go back to ancient automaton myths and Alan Turing's 1950 paper on machine intelligence. Since then, it has gone through hype cycles, funding winters, statistical machine learning, deep learning, and today's generative AI."}" ^
+--output "hello_world.ogg" ^
+"%IBM_TTS_URL%/v1/synthesize?voice=en-US_AllisonV3Voice"

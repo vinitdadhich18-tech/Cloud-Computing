@@ -1,0 +1,1 @@
+Artificial Intelligence began as a formal research field in 1956 at the Dartmouth Workshop, though its roots go back to ancient automaton myths and Alan Turing's 1950 paper on machine intelligence. Since then, it has gone through hype cycles, funding winters, statistical machine learning, deep learning, and today's generative AI.

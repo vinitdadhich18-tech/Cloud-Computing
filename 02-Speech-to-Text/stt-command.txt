@@ -1,0 +1,5 @@
+curl -X POST -u "apikey:%IBM_STT_APIKEY%" ^
+--header "Content-Type: audio/flac" ^
+--data-binary "@D:\CLOUD-COMPUTING\Cloud-Computing\02-Speech-to-Text\audio-file.flac" ^
+"%IBM_STT_URL%/v1/recognize" ^
+--output "stt-response.json"
