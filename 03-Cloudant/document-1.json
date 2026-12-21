@@ -1,0 +1,10 @@
+{
+  "_id": "vinit18",
+  "name": "Vinit_Dadhich",
+  "department": "B.tech_CSE",
+  "email": "vinit100@example.in",
+  "subject": "DBMS",
+  "location": "Ghaziabad",
+  "lecture_response": "Good",
+  "lab_response": "Excellent"
+}
