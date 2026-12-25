@@ -1,22 +1,25 @@
 # IBM Cloud Computing Internship
 
-This repository contains the practical assignments and hands-on implementations completed as part of the **AKTU–IBM Cloud Computing Virtual Internship**.
+This repository contains practical assignments and hands-on implementations completed as part of the **AKTU–IBM Cloud Computing Virtual Internship**.
 
-The project demonstrates the use of IBM Cloud services, IBM Watson APIs, IBM Cloudant NoSQL Database, and cloud-based workflows through practical exercises and API integrations.
+The repository focuses on learning and implementing IBM Cloud services, IBM Watson APIs, NoSQL databases, and Docker containerization through practical exercises.
 
 ---
 
-## Technologies Used
+## Technologies and Tools Used
 
 - IBM Cloud
 - IBM Watson Text-to-Speech
 - IBM Watson Speech-to-Text
 - IBM Cloudant (NoSQL Database)
+- Docker
+- Node.js
+- Express.js
 - REST APIs
 - Postman
 - JSON
 - cURL
-- Windows CMD
+- npm
 - Git and GitHub
 
 ---
@@ -46,7 +49,13 @@ Cloud-Computing/
 │   ├── document-3.json
 │   └── postman-setup.md
 │
-├── 04-Workflow-Station/
+├── 04-Docker-Image-Creation/
+│   ├── app.js
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── .dockerignore
+│   └── README.md
 │
 ├── .env
 ├── .gitignore
@@ -61,10 +70,10 @@ Cloud-Computing/
 
 **Implementation:**
 
-- Created an IBM Watson Text-to-Speech service instance.
-- Configured the service using its API URL and credentials.
-- Sent a POST request to the REST API using cURL.
-- Converted input text into an audio file.
+1. Created an IBM Watson Text-to-Speech service instance.
+2. Configured the service using its API URL and credentials.
+3. Sent a POST request to the REST API using cURL.
+4. Converted input text into an audio file.
 
 **Files:**
 - `input.txt` – Contains the input text.
@@ -82,11 +91,11 @@ Cloud-Computing/
 
 **Implementation:**
 
-- Created an IBM Watson Speech-to-Text service instance.
-- Used the generated audio file as input.
-- Configured the API request using cURL.
-- Retrieved the transcription and confidence score from the API response.
-- Saved the recognized text in a separate file.
+1. Created an IBM Watson Speech-to-Text service instance.
+2. Used an audio file as input.
+3. Configured the API request using cURL.
+4. Retrieved the transcription and confidence score from the API response.
+5. Saved the recognized text in a separate file.
 
 **Files:**
 - `audio-file.flac` – Input audio file.
@@ -129,11 +138,55 @@ Cloud-Computing/
 
 ---
 
-## Practical 4: Workflow Station
+## Practical 4: Docker Image Creation Using Node.js and Express
 
-**Objective:** Develop a workflow-based application using IBM Cloud services.
+**Objective:** Create a Docker image for a Node.js application using a Dockerfile and run the application inside a Docker container.
 
-This section is reserved for the workflow station practical, including its implementation, configuration, and documentation.
+**Technologies and Tools Used:**
+- Docker
+- Node.js
+- Express.js
+- JavaScript
+- npm
+- Docker Hub
+
+**Implementation:**
+
+1. Created a simple Node.js application using Express.js.
+2. Installed the required npm dependencies.
+3. Created a Dockerfile using the Node.js 20 base image.
+4. Built a Docker image named `vinitimg` using the Docker build command.
+5. Created and executed a Docker container using port mapping.
+6. Tested the application through `http://localhost:7000`.
+7. Learned Docker commands for listing, removing, tagging, pushing, and pulling images.
+
+**Important Commands:**
+
+Build Docker Image:
+
+```bash
+docker build -t vinitimg .
+```
+
+Run Docker Container:
+
+```bash
+docker run -p 7000:7000 vinitimg
+```
+
+List Docker Images:
+
+```bash
+docker images
+```
+
+List Running Containers:
+
+```bash
+docker ps
+```
+
+**Result:** Successfully created a Docker image and ran a Node.js Express application inside a Docker container.
 
 ---
 
@@ -146,9 +199,12 @@ Through these practical assignments, I am learning:
 - Integrating REST APIs using cURL.
 - Working with NoSQL databases using IBM Cloudant.
 - Creating, managing, and retrieving JSON documents.
-- Configuring and testing API requests using Postman.
-- Managing API credentials using environment variables.
-- Understanding cloud-based workflow implementation.
+- Configuring and testing APIs using Postman.
+- Understanding Docker images and containers.
+- Writing Dockerfiles and building Docker images.
+- Running containerized Node.js applications.
+- Managing Docker images and containers.
+- Understanding image tagging and Docker Hub operations.
 - Using Git and GitHub for version control and project management.
 
 ---
@@ -157,9 +213,10 @@ Through these practical assignments, I am learning:
 
 - API keys, passwords, and service credentials are maintained in a local `.env` file.
 - The `.env` file is excluded from Git tracking using `.gitignore`.
-- No sensitive credentials or access tokens are stored in this repository.
+- The `.dockerignore` file excludes unnecessary files from Docker build context.
+- No sensitive credentials or access tokens should be stored in this repository.
 
-**Important:** Never upload API keys, passwords, or private credentials to GitHub.
+**Important:** Never upload API keys, passwords, or private credentials to GitHub or Docker Hub.
 
 ---
 
@@ -167,7 +224,7 @@ Through these practical assignments, I am learning:
 
 **Vinit Dadhich**
 
-B.Tech Student  
+B.Tech CSE Student  
 AKTU–IBM Cloud Computing Virtual Internship
 
 ---
@@ -175,4 +232,3 @@ AKTU–IBM Cloud Computing Virtual Internship
 ## Repository
 
 [GitHub – IBM Cloud Computing Internship](https://github.com/vinitdadhich18-tech/Cloud-Computing)
-
