@@ -1,0 +1,224 @@
+# Docker Hub, Minikube and Kubernetes Commands
+
+This file contains the commands used during the AKTU-IBM Cloud Computing Internship practical sessions.
+
+Environment: Windows 11 PowerShell
+
+---
+
+# PART 1: DOCKER HUB OPERATIONS
+
+## 1. Docker Image Tagging
+
+Assign a Docker Hub repository name to the existing local image.
+
+```powershell
+docker tag vinitimg:latest vinitdadhich/vinit_pbel_ibm:latest
+```
+
+## 2. Docker Image Push
+
+Upload the tagged image to Docker Hub.
+
+```powershell
+docker push vinitdadhich/vinit_pbel_ibm:latest
+```
+
+## 3. Docker Image Pull
+
+Download the image from Docker Hub.
+
+```powershell
+docker pull vinitdadhich/vinit_pbel_ibm:latest
+```
+
+## 4. Run a Container from Docker Hub Image
+
+Run the downloaded image and map port 7000.
+
+```powershell
+docker run -d -p 7000:7000 --name vinit-pbel-container vinitdadhich/vinit_pbel_ibm:latest
+```
+
+## 5. Verify Docker Images
+
+```powershell
+docker images
+```
+
+## 6. Verify Running Containers
+
+```powershell
+docker ps
+```
+
+## 7. Verify All Containers
+
+```powershell
+docker ps -a
+```
+
+---
+
+# PART 2: MINIKUBE INSTALLATION
+
+## 1. Install Minikube Using Windows Package Manager
+
+```powershell
+winget install Kubernetes.minikube
+```
+
+## 2. Create Minikube Directory
+
+```powershell
+New-Item -Path 'C:\' -Name 'minikube' -ItemType Directory -Force
+```
+
+## 3. Download Minikube Executable
+
+```powershell
+$ProgressPreference = 'SilentlyContinue'
+
+Invoke-WebRequest `
+  -OutFile 'C:\minikube\minikube.exe' `
+  -Uri 'https://github.com/kubernetes/minikube/releases/latest/download/minikube-windows-amd64.exe' `
+  -UseBasicParsing
+```
+
+Note: The download command is an alternative manual installation method if the executable needs to be downloaded directly.
+
+## 4. Add Minikube to System PATH
+
+Run PowerShell as Administrator:
+
+```powershell
+$oldPath = [Environment]::GetEnvironmentVariable(
+    'Path',
+    [EnvironmentVariableTarget]::Machine
+)
+
+if ($oldPath.Split(';') -inotcontains 'C:\minikube') {
+    [Environment]::SetEnvironmentVariable(
+        'Path',
+        "$oldPath;C:\minikube",
+        [EnvironmentVariableTarget]::Machine
+    )
+}
+```
+
+Restart PowerShell after changing the system PATH.
+
+## 5. Verify Minikube Installation
+
+```powershell
+minikube version
+```
+
+Expected installed version in this practical:
+
+```text
+minikube version: v1.39.0
+```
+
+---
+
+# PART 3: KUBERNETES CLUSTER INITIALIZATION
+
+## 1. Start Minikube Cluster
+
+```powershell
+minikube start
+```
+
+Minikube automatically selected Docker Desktop as the driver.
+
+## 2. Check Minikube Status
+
+```powershell
+minikube status
+```
+
+Expected components:
+
+```text
+minikube
+type: Control Plane
+host: Running
+kubelet: Running
+apiserver: Running
+kubeconfig: Configured
+```
+
+---
+
+# PART 4: KUBECTL VERIFICATION
+
+## 1. Check kubectl Client Version
+
+```powershell
+kubectl version --client
+```
+
+Expected client version in this practical:
+
+```text
+Client Version: v1.36.1
+```
+
+## 2. Display Detailed Client Version
+
+```powershell
+kubectl version --client --output=yaml
+```
+
+This displays detailed information about the kubectl client, including its version, build date, platform, and Kustomize version.
+
+---
+
+# PART 5: ADDITIONAL KUBERNETES VERIFICATION COMMANDS
+
+The following commands are useful for further Kubernetes practical exercises.
+
+## 1. View Kubernetes Nodes
+
+```powershell
+kubectl get nodes
+```
+
+## 2. View Pods Across All Namespaces
+
+```powershell
+kubectl get pods -A
+```
+
+## 3. View Services Across All Namespaces
+
+```powershell
+kubectl get services -A
+```
+
+Note: These are additional verification commands. Execute them to inspect your cluster before documenting their actual results.
+
+---
+
+# DOCKER HUB REPOSITORY
+
+Repository Name: vinitdadhich/vinit_pbel_ibm
+
+Docker Hub URL:
+
+https://hub.docker.com/r/vinitdadhich/vinit_pbel_ibm
+
+---
+
+# INSTALLED SOFTWARE VERSIONS
+
+- Operating System: Windows 11
+- Minikube: v1.39.0
+- Kubernetes cluster version: v1.37.0
+- kubectl Client: v1.36.1
+- Docker Driver: Docker Desktop
+
+---
+
+# END OF COMMAND REFERENCE
