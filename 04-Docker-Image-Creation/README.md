@@ -2,16 +2,16 @@
 
 ## Objective
 
-To create a Docker image for a Node.js application using a Dockerfile, run the application inside a Docker container, and understand basic Docker image management commands.
+To create a Docker image for a Node.js application using a Dockerfile, run the application inside a Docker container, and understand Docker image management and publishing using Docker Hub.
 
 ## Technologies and Tools Used
 
-- Docker
-- Node.js
+- Docker Desktop
+- Docker Hub
+- Node.js 20
 - Express.js
 - JavaScript
 - npm
-- Docker Hub
 - Git and GitHub
 
 ## Project Files
@@ -49,7 +49,14 @@ npm install docker
 
 Created a Dockerfile using the Node.js 20 base image.
 
-The Dockerfile specifies the working directory, dependency installation, application files, exposed port, and application startup command.
+The Dockerfile specifies:
+
+- Base Node.js image.
+- Working directory.
+- Dependency installation.
+- Application file copying.
+- Exposed application port.
+- Application startup command.
 
 ### 4. Docker Image Creation
 
@@ -61,7 +68,7 @@ docker build -t vinitimg .
 
 ### 5. Docker Container Creation
 
-Created and ran a container:
+Created and ran a container using the Docker image:
 
 ```bash
 docker run -p 7000:7000 vinitimg
@@ -73,97 +80,95 @@ The application can be accessed through:
 http://localhost:7000
 ```
 
-Expected output:
+**Expected Output:**
 
 ```text
 Hello docker
 ```
 
-## Docker Commands Reference
+### 6. Docker Image Verification
 
-### 1. Build Docker Image
-
-```bash
-docker build -t imagename .
-```
-
-Creates a Docker image using the Dockerfile in the current directory.
-
-### 2. Create and Run Docker Container
-
-```bash
-docker run -p 7000:7000 imagename
-```
-
-Runs the image and maps the host port to the container port.
-
-### 3. List Docker Images
+Listed locally available Docker images:
 
 ```bash
 docker images
 ```
 
-Displays locally available Docker images.
-
-### 4. Display Running Containers
+Checked running containers:
 
 ```bash
 docker ps
 ```
 
-Displays currently running containers.
-
-### 5. Display All Containers
+Listed all containers, including stopped containers:
 
 ```bash
 docker ps -a
 ```
 
-Displays all containers, including stopped containers.
+### 7. Docker Image Tagging
 
-### 6. Remove Docker Image
-
-```bash
-docker rmi imagename
-```
-
-Removes a Docker image if it is not being used by a container.
-
-### 7. Forcefully Remove Docker Image
+Tagged the locally created image with the Docker Hub repository name:
 
 ```bash
-docker rmi -f imagename
+docker tag vinitimg:latest vinitdadhich/vinit_pbel_ibm:latest
 ```
 
-Forcefully removes the specified image.
+This assigned a Docker Hub-compatible repository name to the existing local image.
 
-### 8. Tag Docker Image
+### 8. Uploading Docker Image to Docker Hub
+
+Uploaded the tagged image to Docker Hub:
 
 ```bash
-docker tag imagename:latest dockerhubusername/imagename:latest
+docker push vinitdadhich/vinit_pbel_ibm:latest
 ```
 
-Creates a new tag for an existing image before uploading it to Docker Hub.
+The image was successfully published to the Docker Hub repository.
 
-### 9. Push Docker Image to Docker Hub
+### 9. Pulling Docker Image from Docker Hub
+
+Downloaded the published image:
 
 ```bash
-docker push dockerhubusername/imagename:latest
+docker pull vinitdadhich/vinit_pbel_ibm:latest
 ```
 
-Uploads the tagged image to Docker Hub.
+This command retrieves the image from Docker Hub to the local Docker environment.
 
-### 10. Pull Docker Image
+## Docker Commands Reference
 
-```bash
-docker pull dockerhubusername/imagename:latest
-```
+| Command | Purpose |
+|---|---|
+| `docker build -t imagename .` | Builds a Docker image. |
+| `docker run -p 7000:7000 imagename` | Creates and runs a container with port mapping. |
+| `docker images` | Lists local Docker images. |
+| `docker ps` | Displays running containers. |
+| `docker ps -a` | Displays all containers. |
+| `docker rmi imagename` | Removes a Docker image. |
+| `docker rmi -f imagename` | Forcefully removes a Docker image. |
+| `docker tag imagename username/repository:tag` | Tags an image. |
+| `docker push username/repository:tag` | Uploads an image to Docker Hub. |
+| `docker pull username/repository:tag` | Downloads an image from Docker Hub. |
+| `docker stop containername` | Stops a running container. |
 
-Downloads the specified image from Docker Hub.
+## Docker Hub Repository
+
+**Docker Hub Username:** `vinitdadhich`
+
+**Repository Name:** `vinit_pbel_ibm`
+
+**Image Tag:** `latest`
+
+**Docker Hub Link:**
+
+https://hub.docker.com/r/vinitdadhich/vinit_pbel_ibm
+
+The repository is publicly accessible and contains the published Docker image.
 
 ## Result
 
-Successfully created a Docker image named `vinitimg` and ran a Node.js Express application inside a Docker container.
+Successfully created a Docker image named `vinitimg`, ran a Node.js Express application inside a Docker container, tagged the image with a Docker Hub repository name, uploaded it to Docker Hub, and practiced pulling the published image.
 
 ## Learning Outcomes
 
@@ -174,8 +179,19 @@ Successfully created a Docker image named `vinitimg` and ran a Node.js Express a
 - Understanding port mapping.
 - Listing and removing Docker images.
 - Managing Docker containers.
-- Tagging, pushing, and pulling Docker images using Docker Hub.
+- Tagging Docker images.
+- Pushing images to Docker Hub.
+- Pulling images from remote repositories.
+- Understanding the process of containerizing Node.js applications.
 
 ## Conclusion
 
-Successfully containerized a Node.js application using Docker and learned basic Docker commands for image creation, container management, and Docker Hub operations.
+Successfully containerized a Node.js application using Docker and learned the basic commands for image creation, container management, and Docker Hub integration.
+
+This practical provided hands-on experience with Docker image building, container execution, image tagging, uploading, and downloading.
+
+## Security
+
+- Do not upload API keys, passwords, or Docker credentials to GitHub.
+- Keep sensitive environment variables outside source code.
+- Use `.dockerignore` to exclude unnecessary files and sensitive information from the Docker build context.
